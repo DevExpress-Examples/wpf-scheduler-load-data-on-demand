@@ -20,8 +20,13 @@ namespace DXSample.Views {
             refreshData.Click += OnRefreshDataClick;
         }
         async void LogFetch(FetchDataEventArgs e) {
-            if(e.AsyncResult != null)
-                await e.AsyncResult;
+            try {
+                if(e.AsyncResult != null)
+                    await e.AsyncResult;
+            } catch(Exception ex) {
+                logTextEdit.Text += string.Format("Failed to fetch appointments: {0}", ex.Message) + Environment.NewLine;
+                return;
+            }
             int apptCount = e.Result != null ? e.Result.Length : e.AsyncResult.Result.Length;
             var intervalStr = e.Interval.ToString("({0:d})-({1:d})", null);
             var format = "{0}: {1} appointments fetched";

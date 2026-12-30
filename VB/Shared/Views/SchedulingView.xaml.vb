@@ -26,7 +26,12 @@ Namespace DXSample.Views
 			AddHandler refreshData.Click, AddressOf OnRefreshDataClick
 		End Sub
 		Async Sub LogFetch(ByVal e As FetchDataEventArgs)
-			If e.AsyncResult IsNot Nothing Then Await e.AsyncResult
+			Try
+				If e.AsyncResult IsNot Nothing Then Await e.AsyncResult
+			Catch ex As Exception
+				logTextEdit.Text += String.Format("Failed to fetch appointments: {0}", ex.Message) & Environment.NewLine
+				Return
+			End Try
 			Dim apptCount As Integer = If(e.Result IsNot Nothing, e.Result.Length, e.AsyncResult.Result.Length)
 			Dim intervalStr = e.Interval.ToString("({0:d})-({1:d})", Nothing)
 			Dim format = "{0}: {1} appointments fetched"
